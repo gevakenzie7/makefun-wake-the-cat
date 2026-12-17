@@ -37,6 +37,7 @@ def main():
         assert f.read(2) == b"\xff\xd8"  # whole JPEG, gate accepts it
     os.makedirs("/output", exist_ok=True)
     shutil.copyfile(src, "/output/entry.png")
+    assert os.path.getsize("/output/entry.png") == size
     print("entry bytes", size)
 
 
